@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday, Sayang❤</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e5e76f 0%, #ffe3e3 100%);
+      color: #333;
+      text-align: center;
+      padding: 40px 15px;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Intro Screen Overlay */
+    #intro-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(233, 221, 111, 0.98);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .question-box {
+      background: rgb(254, 255, 252);
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      max-width: 400px;
+      width: 90%;
+      position: relative;
+    }
+
+    .question-box h2 {
+      color: #e77cf5;
+      font-size: 1.8em;
+      margin-bottom: 25px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+      min-height: 50px;
+      position: relative;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      font-size: 1.1em;
+      font-weight: bold;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    #yes-btn {
+      background-color: #e477d5;
+      color: rgb(228, 224, 224);
+      box-shadow: 0 4px 10px rgba(245, 25, 197, 0.3);
+    }
+
+    #yes-btn:hover {
+      transform: scale(1.08);
+    }
+
+    #no-btn {
+      background-color: #6c757d;
+      color: rgb(243, 243, 243);
+      position: absolute;
+      right: 40px;
+    }
+
+    /* Popup Sticker */
+    #sticker-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .sticker-card {
+      background: rgb(233, 142, 233);
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      max-width: 320px;
+    }
+
+    .sticker-emoji {
+      font-size: 4em;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Main Page Content (Hidden at first) */
+    #main-content {
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 0 auto;
+      background: #f3a7ed;
+      padding: 35px 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    h1 { color: #d2e786; font-size: 2.2em; margin-bottom: 15px; }
+    .letter { font-size: 1.1em; line-height: 1.8; color: #444; text-align: left; margin: 25px 0; white-space: pre-line; }
+    img { width: 100%; max-width: 500px; border-radius: 15px; margin: 20px 0; box-shadow: 0 4px 15px rgba(0,0,0,0.12); }
+    audio { margin: 20px 0; width: 100%; max-width: 450px; }
+    .heart { color: #e63946; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. INTRO SCREEN -->
+  <div id="intro-screen">
+    <div class="question-box">
+      <h2>Kamu sayang aku gak sih? </h2>
+      <div class="btn-group">
+        <button id="yes-btn" onclick="acceptLove()">AKU SAYANG BANGETT!!💢💖</button>
+        <button id="no-btn" onmouseover="moveNoButton()" onclick="moveNoButton()" ontouchstart="moveNoButton()">APASIH ENGGAK!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKER POPUP -->
+  <div id="sticker-modal">
+    <div class="sticker-card">
+      <span class="sticker-emoji">🎉💖💐</span>
+      <h2 style="color: #e63946; margin: 10px 0;">Yay!, ILOVE U SAYANG</h2>
+      <p style="font-weight: bold; font-size: 1.2em;">Happy Birth Day, Sayangg!</p>
+      <button class="btn" id="yes-btn" onclick="showMainPage()">Buka suprise dari akuu ✨</button>
+    </div>
+  </div>
+
+  <!-- 3. MAIN PAGE CONTENT -->
+  <div id="main-content">
+    <div class="container">
+      <h1>Happy Birthday, Sayang❤<span class="heart"></span></h1>
+
+      <!-- Audio Player -->
+      <p><em>Press play to set the mood 🎵</em></p>
+      <audio id="bg-music" controls loop>
+        <source src="aaa.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+
+      <!-- Photo -->
+      <div>
+        <img src="ak.jpeg" alt="Mercy">
+      </div>
+
+      <!-- Letter -->
+      <div class="letter">
+        Hai, SAYAANGG!
+Berlawanan dengan kepercayaan umum, kayaknya aku memang lumayan punya kemampuan merangkai kata… tapi cuma kalau lewat tulisan aja sih. Hehe.
+Yang pengen aku sampaikan sebenarnya sederhana sayang. Aku sering mikir soal gimana caraku mengekspresikan rasa sayang ke orang orang. Aku nggak pernah nemu jawaban yang pasti, aku jadi sadar kalau caraku sendiri adalah dengan membuat sesuatu untuk orang yang aku sayangi. Kayak hadiah dan kartu yang aku buat sendiri kayak ginilah contohnya. Dan aku tau kamu type orang yang suka ngasih gifts ke orang orang yang kamu sayang. Jujur aja, itu hobi yang sempat aku lupain… sampai akhirnya kamu datang.
+Ini semacam peringatan kecil buat kamu ya, jadi siap siap dapet banyak hadiah dariku 😅 karena aku beneran suka banget bikin hal-hal kayak gitu. Saat aku bikinnya, aku punya banyak waktu buat mikirin kamu sayang, dan aku suka banget lihat reaksi kamu pas nerimanya.
+Aku juga pengen ngingetin kalau preferensi kamu itu super duper penting buat aku sayang, meskipun kamu hampir sama nggak tegasnya kayak aku :V. Aku tahu kamu punya keinginan dan batasan sendiri, walaupun kadang kamu belum selalu tahu gimana cara nyampeinnya. Aku cuma mau kamu tahu, kamu bisa cerita apa pun ke aku. Masa lalu, sekarang, masa depan apa aja, literally apa aja. Aku bakal selalu dengerin kamu. Percaya aku sayang, nggak ada apa pun yang bisa kamu ceritakan ke aku yang bakal bikin aku bosen dengerin cerita kamu.
+Dan tau nggak sih… waktu pertama kali aku natap mata kamu, rasanya langsung kayak, “I think she’s the one.” Hehehe. Jujur aja, aku langsung naksir di hari itu juga. Tapi aku pengen benar-benar kenal kamu lebih dalam dulu kepribadian kamu, sikap kamu, semuanya. Dan setelah berbulan bulan aku kenal kamu, pelan-pelan aku makin ngerti sikap-sikap kamu, dan ya… aku makin yakin kalau kamulah orangnya. HAHAHA.
+Aku bener-bener nggak pernah nyesel kenal kamu. Serius. Sebelum aku kenal kamu, aku ngerasa hidup aku kayak nggak punya arah. Tapi kamu datang ke hidup aku dan ngubah banyak hal.
+Dan aku gatau lagi mau berterimakasih dengan cara apa sayang aku bener bener bersyukur banget kamu dateng ke hidup aku dengan membawakan warna dan happiness, aku sayang banget sama kamu sayang please aku mau yang aku kasih ini jadii pengingat kamu bahwa kamu tuh se penting itu di hidup aku sayang.
+
+I LOVE U SAYANG.
+
+        <b>Last Forever -LANY</b>
+        najril
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Function to make the NO button fly away when hovered/touched
+    function moveNoButton() {
+      const noBtn = document.getElementById('no-btn');
+      const x = Math.floor(Math.random() * (window.innerWidth - 120));
+      const y = Math.floor(Math.random() * (window.innerHeight - 60));
+      
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = x + 'px';
+      noBtn.style.top = y + 'px';
+    }
+
+    // When YES is clicked, display the sticker popup
+    function acceptLove() {
+      document.getElementById('sticker-modal').style.display = 'flex';
+    }
+
+    // Reveal main page and start playing music
+    function showMainPage() {
+      document.getElementById('intro-screen').style.display = 'none';
+      document.getElementById('sticker-modal').style.display = 'none';
+      
+      const mainContent = document.getElementById('main-content');
+      mainContent.style.opacity = '1';
+
+      // Auto play audio when she unlocks the page
+      const audio = document.getElementById('bg-music');
+      if (audio) {
+        audio.play().catch(e => console.log("Autoplay prevented by browser"));
+      }
+    }
+  </script>
+
+</body>
+</html>
